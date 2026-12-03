@@ -1,0 +1,272 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', serif;
+    background: linear-gradient(135deg, #071c25, #123d35, #701d2a);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    padding: 40px 15px 20px;
+}
+
+.subtitle {
+    color: #ffd76a;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+h1 {
+    color: #ffe39a;
+    font-size: clamp(32px, 7vw, 55px);
+    margin: 15px 0;
+    text-shadow: 0 0 20px #f6c75b;
+}
+
+header p {
+    color: #e4eeee;
+}
+
+.contenedor {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+}
+
+.arbol-section {
+    padding: 30px 10px;
+}
+
+.estrella {
+    color: #ffdf62;
+    font-size: 55px;
+    text-shadow: 0 0 20px yellow;
+    animation: brillar 1s infinite alternate;
+}
+
+.arbol {
+    position: relative;
+    width: 240px;
+    height: 280px;
+    margin: auto;
+}
+
+.nivel {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    border-bottom: solid #16834b;
+    filter: drop-shadow(0 0 8px #2cb96d);
+}
+
+.nivel1 {
+    top: 0;
+    border-left-width: 55px;
+    border-right-width: 55px;
+    border-bottom-width: 90px;
+}
+
+.nivel2 {
+    top: 65px;
+    border-left-width: 85px;
+    border-right-width: 85px;
+    border-bottom-width: 110px;
+}
+
+.nivel3 {
+    top: 135px;
+    border-left-width: 115px;
+    border-right-width: 115px;
+    border-bottom-width: 115px;
+}
+
+.tronco {
+    position: absolute;
+    width: 45px;
+    height: 55px;
+    background: #8b4d27;
+    bottom: -30px;
+    left: 98px;
+}
+
+.luces {
+    position: absolute;
+    top: 55px;
+    left: 15px;
+    width: 210px;
+    height: 190px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    font-size: 23px;
+    transition: opacity .4s;
+}
+
+.luces span {
+    animation: parpadear .8s infinite alternate;
+}
+
+.luces span:nth-child(even) {
+    animation-delay: .5s;
+}
+
+.luces.apagadas {
+    opacity: 0;
+}
+
+.frase-arbol {
+    color: #ffe39a;
+    margin-top: 45px;
+    font-style: italic;
+}
+
+.carta {
+    background: #fffaf0;
+    color: #55332c;
+    padding: 30px;
+    border-radius: 20px;
+    margin: 40px auto;
+    box-shadow: 0 0 25px #f5c96b66;
+    border: 3px solid #d6a64d;
+}
+
+.carta h2 {
+    color: #a32636;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #d9b66d;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    background: white;
+    color: #55332c;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 13px 18px;
+    border-radius: 30px;
+    background: #a32636;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+    margin: 7px;
+}
+
+button:hover {
+    background: #d49c39;
+    transform: scale(1.05);
+}
+
+.boton-generar {
+    margin-top: 20px;
+    background: #167348;
+}
+
+.resultado {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff0d2;
+    border: 2px dashed #b88637;
+    border-radius: 15px;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.resultado h2 {
+    margin-bottom: 10px;
+}
+
+.controles {
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffff18;
+    border: 1px solid #ffffff55;
+    border-radius: 20px;
+}
+
+.controles h2 {
+    color: #ffe39a;
+    margin-bottom: 20px;
+}
+
+footer {
+    padding: 30px 10px;
+    color: #ffe39a;
+    line-height: 2;
+}
+
+.nieve {
+    position: fixed;
+    top: -15px;
+    color: white;
+    pointer-events: none;
+    z-index: 10;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+@keyframes parpadear {
+    from {
+        opacity: .35;
+        filter: brightness(.8);
+    }
+    to {
+        opacity: 1;
+        filter: brightness(2);
+        text-shadow: 0 0 12px white;
+    }
+}
+
+@keyframes brillar {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+@media (max-width: 500px) {
+    .carta {
+        padding: 20px;
+    }
+
+    .botones button {
+        width: 100%;
+        margin: 7px 0;
+    }
+}

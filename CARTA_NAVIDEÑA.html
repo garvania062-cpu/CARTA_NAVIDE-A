@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carta de Navidad 🎄</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="snow-container"></div>
+
+    <header>
+        <div class="subtitle">✨ UNA ÉPOCA MÁGICA ✨</div>
+        <h1>🎄 ¡Feliz Navidad! 🎄</h1>
+        <p>Que la magia de la Navidad ilumine tu corazón</p>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="arbol-section">
+            <div class="estrella">★</div>
+
+            <div class="arbol">
+                <div class="nivel nivel1"></div>
+                <div class="nivel nivel2"></div>
+                <div class="nivel nivel3"></div>
+                <div class="tronco"></div>
+
+                <div class="luces" id="luces">
+                    <span>🔴</span>
+                    <span>🟡</span>
+                    <span>🔵</span>
+                    <span>✨</span>
+                    <span>🔴</span>
+                    <span>🟡</span>
+                    <span>🔵</span>
+                    <span>✨</span>
+                </div>
+            </div>
+
+            <p class="frase-arbol">¡Que nunca falte la ilusión! ❤️</p>
+        </section>
+
+        <section class="carta">
+            <h2>💌 Una carta especial</h2>
+
+            <label>¿Para quién es esta carta?</label>
+            <input
+                type="text"
+                id="destinatario"
+                placeholder="Escribe el nombre aquí..."
+            >
+
+            <label>¿Quién envía esta carta?</label>
+            <input
+                type="text"
+                id="remitente"
+                placeholder="Escribe tu nombre..."
+            >
+
+            <label>Tu mensaje navideño:</label>
+            <textarea
+                id="mensaje"
+                placeholder="Escribe aquí tus mejores deseos de Navidad..."
+            ></textarea>
+
+            <button class="boton-generar" onclick="crearCarta()">
+                💖 Crear mi carta
+            </button>
+
+            <div id="resultado" class="resultado">
+                <h2>🎅 ¡Feliz Navidad!</h2>
+                <p id="texto-carta"></p>
+            </div>
+        </section>
+
+        <section class="controles">
+            <h2>🎛️ Panel mágico de Navidad</h2>
+
+            <div class="botones">
+                <button onclick="cambiarNieve()">
+                    ❄️ Prender / Apagar nieve
+                </button>
+
+                <button onclick="cambiarLuces()">
+                    💡 Prender / Apagar luces
+                </button>
+
+                <button onclick="cambiarMusica()">
+                    🎵 Prender / Apagar música
+                </button>
+            </div>
+        </section>
+
+        <footer>
+            <p>✨ Hecho con mucho cariño ✨</p>
+            <p>Que tengas una Navidad llena de amor, paz y alegría.</p>
+        </footer>
+
+    </main>
+
+    <audio id="musica" loop>
+        <source src="musica/navidad.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
